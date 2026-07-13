@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% block title %}About - Alzheimer Classification{% endblock %}
+
+{% block content %}
+
+<style>
+
+.section-card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    padding:30px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    margin-bottom:30px;
+    transition:0.4s ease;
+    color:white;
+}
+
+.section-card:hover{
+    transform:translateY(-5px);
+}
+
+.section-title{
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.section-card p,
+.section-card li{
+    opacity:0.85;
+    font-size:0.95rem;
+}
+
+.badge-tag{
+    background:linear-gradient(90deg,#14b8a6,#2563eb);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:0.75rem;
+    margin-right:8px;
+}
+
+.fade-in{
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+
+<div class="container fade-in">
+
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">🧠 About AlzheimerNet</h1>
+        <p class="opacity-75">
+            AI-Powered MRI Classification with Explainable Deep Learning
+        </p>
+    </div>
+
+    <!-- PURPOSE -->
+    <div class="section-card">
+        <h4 class="section-title">🎯 Purpose</h4>
+        <p>
+            AlzheimerNet is a research-oriented AI system designed to classify
+            stages of Alzheimer’s disease from MRI brain scans using deep learning.
+            The platform combines automated prediction with explainability to
+            enhance transparency and interpretability for research and academic use.
+        </p>
+    </div>
+
+    <!-- DATASET & MODEL -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="section-card">
+                <h5 class="section-title">📊 Dataset & Preprocessing</h5>
+                <p>
+                    The system is trained on labeled MRI datasets across four classes:
+                </p>
+                <div class="mb-3">
+                    <span class="badge-tag">NonDemented</span>
+                    <span class="badge-tag">VeryMild</span>
+                    <span class="badge-tag">Mild</span>
+                    <span class="badge-tag">Moderate</span>
+                </div>
+                <p>
+                    Images undergo resizing, normalization, and tensor conversion
+                    through <strong>utils/preprocess.py</strong> to match the hybrid
+                    model input format.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="section-card">
+                <h5 class="section-title">🧠 Model Architecture</h5>
+                <p>
+                    AlzheimerNet uses a hybrid architecture combining:
+                </p>
+                <ul>
+                    <li>Convolutional Neural Network backbone (feature extraction)</li>
+                    <li>Transformer encoder (global contextual attention)</li>
+                    <li>Fully connected classifier head</li>
+                </ul>
+                <p>
+                    Model weights are loaded dynamically from
+                    <strong>model/alzheimer_hybrid_model.pth</strong>
+                    using <strong>utils/model_loader.py</strong>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXPLAINABILITY -->
+    <div class="section-card">
+        <h5 class="section-title">🔥 Explainability & Reporting</h5>
+        <p>
+            Grad-CAM visualizations highlight spatial regions influencing predictions.
+            This enables transparency in AI decision-making and assists in model validation.
+        </p>
+        <p>
+            PDF reports are generated automatically via
+            <strong>utils/pdf_generator.py</strong>,
+            compiling prediction results, confidence score,
+            Grad-CAM heatmaps, and metadata for documentation.
+        </p>
+    </div>
+
+    <!-- USAGE & LIMITATIONS -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="section-card">
+                <h5 class="section-title">⚙️ How It Works</h5>
+                <ul>
+                    <li>Upload a single MRI slice.</li>
+                    <li>Model predicts Alzheimer stage.</li>
+                    <li>Confidence score and Grad-CAM displayed.</li>
+                    <li>Download detailed PDF report.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="section-card">
+                <h5 class="section-title">⚠️ Limitations & Ethics</h5>
+                <p>
+                    This system is a research prototype and not intended
+                    for clinical diagnosis. Predictions depend on training data
+                    distribution and MRI acquisition quality.
+                </p>
+                <p>
+                    Clinical validation and regulatory approval are required
+                    before deployment in real-world healthcare environments.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REFERENCES -->
+    <div class="section-card">
+        <h5 class="section-title">📚 References</h5>
+        <ul>
+            <li>Selvaraju et al., “Grad-CAM: Visual Explanations from Deep Networks”, ICCV 2017.</li>
+            <li>Tan & Le, “EfficientNet: Rethinking Model Scaling for CNNs”, 2019.</li>
+            <li>Vaswani et al., “Attention Is All You Need”, 2017.</li>
+        </ul>
+    </div>
+
+</div>
+
+{% endblock %}
