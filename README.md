@@ -2,7 +2,7 @@
 
 An AI-powered web application for **multi-stage Alzheimer's disease detection** from brain MRI scans using a **Hybrid CNN-Transformer** architecture with **Grad-CAM** explainability.
 
-This project combines deep learning and Explainable AI (XAI) to classify MRI images into four Alzheimer's disease stages while providing visual explanations that highlight the regions influencing the model's predictions. The approach is based on our IEEE-published research. :contentReference[oaicite:1]{index=1}
+This project combines deep learning and Explainable AI (XAI) to classify MRI images into four Alzheimer's disease stages while providing visual explanations that highlight the regions influencing the model's predictions. The approach is based on our IEEE-published research. 
 
 ---
 
@@ -71,7 +71,7 @@ Grad-CAM Visualization
 | Recall | **99.86%** |
 | F1-Score | **99.85%** |
 
-These results are reported in our IEEE publication using a dataset of 33,522 MRI images. :contentReference[oaicite:2]{index=2}
+These results are reported in our IEEE publication using a dataset of 33,522 MRI images.
 
 ---
 
@@ -165,7 +165,7 @@ Upload an MRI image through the web interface to:
 
 **Title**
 
-> Explainable Multi-Stage Alzheimer's Disease Detection: A Hybrid CNN-Transformer Framework with Grad-CAM Interpretability :contentReference[oaicite:3]{index=3}
+> Explainable Multi-Stage Alzheimer's Disease Detection: A Hybrid CNN-Transformer Framework with Grad-CAM Interpretability 
 
 Published in IEEE Conference Proceedings.
 
