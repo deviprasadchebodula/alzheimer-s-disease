@@ -178,7 +178,7 @@ Published in IEEE Conference Proceedings.
 - E. Ram Kumar
 - P. Kumarsai
 - P. Bhanu Prasad
-- Snehith Reddy :contentReference[oaicite:4]{index=4}
+- Snehith Reddy :
 
 ---
 
